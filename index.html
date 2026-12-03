@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiberKalkan TR | Dijital Güvenlik & Siber Savunma Portalı</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome İkonları -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind Özel Yapılandırma -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cyberBg: '#0a0e17',
+                        cyberCard: '#111827',
+                        cyberBorder: '#1f2937',
+                        neonGreen: '#00ff88',
+                        cyberBlue: '#00d2ff',
+                        cyberRed: '#ff3b5c',
+                        cyberYellow: '#ffb800'
+                    },
+                    boxShadow: {
+                        'neon-green': '0 0 15px rgba(0, 255, 136, 0.3)',
+                        'neon-blue': '0 0 15px rgba(0, 210, 255, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Özel Kaydırma Çubuğu ve Siber Grid Arka Planı */
+        body {
+            background-color: #0a0e17;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Siber Izgara (Grid) Deseni */
+        .cyber-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 210, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 255, 136, 0.05) 1px, transparent 1px);
+        }
+
+        /* Neon Metin Parlaması */
+        .glow-green {
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+        .glow-blue {
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+        }
+
+        /* Özel Range Slider Stili */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #00ff88;
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #1f2937;
+            border-radius: 999px;
+        }
+
+        /* Kart Hover Animasyonları */
+        .threat-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .threat-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 210, 255, 0.5);
+            box-shadow: 0 10px 30px -10px rgba(0, 210, 255, 0.2);
+        }
+
+        /* Bildirim (Toast) Animasyonu */
+        @keyframes slideIn {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .toast-enter {
+            animation: slideIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-neonGreen selection:text-cyberBg">
+
+    <!-- ==================== 1. ÜST MENÜ (NAVBAR) ==================== -->
+    <nav class="fixed top-0 w-full z-50 bg-cyberBg/85 backdrop-blur-md border-b border-cyberBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Marka Logosu -->
+                <a href="#anasayfa" class="flex items-center space-x-2.5 group">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-neonGreen/20 to-cyberBlue/20 border border-neonGreen/40 flex items-center justify-center group-hover:shadow-neon-green transition-all">
+                        <i class="fa-solid fa-shield-halved text-neonGreen text-lg"></i>
+                    </div>
+                    <span class="font-mono font-bold text-xl tracking-tight text-white">
+                        Siber<span class="text-neonGreen glow-green">Kalkan</span><span class="text-cyberBlue text-xs ml-1 px-1.5 py-0.5 rounded bg-cyberBlue/10 border border-cyberBlue/30">TR</span>
+                    </span>
+                </a>
+
+                <!-- Masaüstü Menü Linkleri -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#anasayfa" class="text-sm font-medium text-gray-300 hover:text-neonGreen transition-colors">Ana Sayfa</a>
+                    <a href="#tehditler" class="text-sm font-medium text-gray-300 hover:text-neonGreen transition-colors">Siber Tehditler</a>
+                    <a href="#araclar" class="text-sm font-medium text-gray-300 hover:text-cyberBlue transition-colors">Güvenlik Araçları</a>
+                    <a href="#kontrol-listesi" class="text-sm font-medium text-gray-300 hover:text-neonGreen transition-colors">Güvenlik Skoru</a>
+                    <a href="#iletisim" class="px-4 py-2 rounded-lg text-sm font-mono font-semibold bg-neonGreen/10 text-neonGreen border border-neonGreen/40 hover:bg-neonGreen hover:text-cyberBg transition-all">
+                        İletişim
+                    </a>
+                </div>
+
+                <!-- Mobil Hamburger Butonu -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" type="button" class="text-gray-300 hover:text-neonGreen p-2 rounded-lg focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil Açılır Menü -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cyberCard border-b border-cyberBorder px-4 pt-2 pb-4 space-y-2">
+            <a href="#anasayfa" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:bg-cyberBg hover:text-neonGreen">Ana Sayfa</a>
+            <a href="#tehditler" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:bg-cyberBg hover:text-neonGreen">Siber Tehditler</a>
+            <a href="#araclar" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:bg-cyberBg hover:text-cyberBlue">Güvenlik Araçları</a>
+            <a href="#kontrol-listesi" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-gray-300 hover:bg-cyberBg hover:text-neonGreen">Güvenlik Skoru</a>
+            <a href="#iletisim" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-neonGreen bg-neonGreen/10 border border-neonGreen/30">İletişim</a>
+        </div>
+    </nav>
+
+    <!-- ==================== 2. HERO BÖLÜMÜ ==================== -->
+    <section id="anasayfa" class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden cyber-grid">
+        <!-- Arka Plan Matrix Canvas Animasyonu -->
+        <canvas id="matrix-canvas" class="absolute inset-0 w-full h-full opacity-20 pointer-events-none"></canvas>
+        
+        <!-- Radyal Işık Efektleri -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-neonGreen/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyberBlue/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20">
+            <!-- Durum Rozeti -->
+            <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-cyberCard/90 border border-cyberBorder mb-8 shadow-lg">
+                <span class="w-2.5 h-2.5 rounded-full bg-neonGreen animate-pulse"></span>
+                <span class="font-mono text-xs sm:text-sm text-gray-300">SİSTEM DURUMU: <span class="text-neonGreen font-semibold">AKTİF KORUMA</span></span>
+            </div>
+
+            <!-- Ana Başlık -->
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+                Dijital Dünyada <br class="hidden sm:block" />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonGreen via-cyberBlue to-neonGreen">Güvende Kalın</span>
+            </h1>
+
+            <!-- Alt Açıklama -->
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-gray-400 mb-10 leading-relaxed">
+                Siber tehditleri tanıyın, verilerinizi koruyun ve açık kaynaklı siber güvenlik araçlarımızla dijital savunma kalkanınızı hemen güçlendirin.
+            </p>
+
+            <!-- Aksiyon Butonları -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#araclar" class="w-full sm:w-auto px-8 py-4 rounded-xl font-mono font-bold text-cyberBg bg-neonGreen hover:bg-emerald-400 shadow-neon-green transition-all flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-terminal"></i>
+                    <span>Araçları Keşfet</span>
+                </a>
+                <a href="#tehditler" class="w-full sm:w-auto px-8 py-4 rounded-xl font-mono font-semibold text-white bg-cyberCard/90 border border-cyberBlue/50 hover:border-cyberBlue hover:shadow-neon-blue transition-all flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-book-shield text-cyberBlue"></i>
+                    <span>Güvenlik Rehberi</span>
+                </a>
+            </div>
+
+            <!-- Hızlı İstatistikler -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-3xl mx-auto mt-16 pt-8 border-t border-cyberBorder/60">
+                <div class="p-3 rounded-xl bg-cyberCard/40 backdrop-blur-sm">
+                    <div class="font-mono text-2xl sm:text-3xl font-bold text-neonGreen">%95</div>
+                    <div class="text-xs sm:text-sm text-gray-400 mt-1">İnsan Hatası Kaynaklı İhlal</div>
+                </div>
+                <div class="p-3 rounded-xl bg-cyberCard/40 backdrop-blur-sm">
+                    <div class="font-mono text-2xl sm:text-3xl font-bold text-cyberBlue">256-Bit</div>
+                    <div class="text-xs sm:text-sm text-gray-400 mt-1">Kriptografik Standart</div>
+                </div>
+                <div class="col-span-2 sm:col-span-1 p-3 rounded-xl bg-cyberCard/40 backdrop-blur-sm">
+                    <div class="font-mono text-2xl sm:text-3xl font-bold text-white">7/24</div>
+                    <div class="text-xs sm:text-sm text-gray-400 mt-1">Sürekli Tehdit Farkındalığı</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. SİBER TEHDİTLER & SAVUNMA KARTLARI ==================== -->
+    <section id="tehditler" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-14">
+            <span class="font-mono text-xs uppercase tracking-widest text-cyberBlue bg-cyberBlue/10 px-3 py-1 rounded-full border border-cyberBlue/30">Tehdit İstihbaratı</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-4">Siber Tehditler ve Savunma Yöntemleri</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto mt-3 text-sm sm:text-base">
+                Modern siber saldırı vektörlerini anlamak, bu saldırılara karşı etkili bir savunma hattı oluşturmanın ilk adımıdır.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Kart 1: Phishing (Oltalama) -->
+            <div class="threat-card bg-cyberCard border border-cyberBorder rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-cyberRed/10 border border-cyberRed/30 flex items-center justify-center text-cyberRed">
+                            <i class="fa-solid fa-fish-fins text-xl"></i>
+                        </div>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-cyberRed/10 text-cyberRed border border-cyberRed/20">Yüksek Risk</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Phishing (Oltalama)</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        Saldırganların banka, kargo firması veya popüler servisleri taklit ederek sahte e-posta ve web siteleri üzerinden parola ve kredi kartı bilgilerinizi çalmasıdır.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-cyberBorder/80">
+                    <div class="font-mono text-xs text-neonGreen mb-1.5 flex items-center">
+                        <i class="fa-solid fa-shield-check mr-1.5"></i> SAVUNMA YÖNTEMİ:
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        Gönderici adresini ve URL alan adını dikkatle kontrol edin. Acele etmenizi isteyen mesajlara şüpheyle yaklaşın ve 2FA kullanın.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Kart 2: Ransomware (Fidye Yazılımı) -->
+            <div class="threat-card bg-cyberCard border border-cyberBorder rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-cyberYellow/10 border border-cyberYellow/30 flex items-center justify-center text-cyberYellow">
+                            <i class="fa-solid fa-file-shield text-xl"></i>
+                        </div>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-cyberYellow/10 text-cyberYellow border border-cyberYellow/20">Kritik Tehdit</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Ransomware (Fidye Yazılımı)</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        Sisteminize sızarak tüm kişisel veya kurumsal dosyalarınızı güçlü algoritmalarla şifreleyen ve dosyaları açmak için kripto para ile fidye talep eden zararlı yazılımdır.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-cyberBorder/80">
+                    <div class="font-mono text-xs text-neonGreen mb-1.5 flex items-center">
+                        <i class="fa-solid fa-shield-check mr-1.5"></i> SAVUNMA YÖNTEMİ:
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        3-2-1 kuralına göre düzenli çevrimdışı yedekleme yapın. Bilinmeyen e-posta eklerini ve korsan yazılımları asla çalıştırmayın.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Kart 3: DDoS Saldırıları -->
+            <div class="threat-card bg-cyberCard border border-cyberBorder rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-cyberBlue/10 border border-cyberBlue/30 flex items-center justify-center text-cyberBlue">
+                            <i class="fa-solid fa-network-wired text-xl"></i>
+                        </div>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-cyberBlue/10 text-cyberBlue border border-cyberBlue/20">Ağ Saldırısı</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">DDoS Saldırıları</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        Binlerce ele geçirilmiş cihazdan (Botnet) hedef sunucuya aynı anda devasa boyutlarda sahte trafik gönderilerek sistemin hizmet dışı bırakılması saldırısıdır.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-cyberBorder/80">
+                    <div class="font-mono text-xs text-neonGreen mb-1.5 flex items-center">
+                        <i class="fa-solid fa-shield-check mr-1.5"></i> SAVUNMA YÖNTEMİ:
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        Web Uygulama Güvenlik Duvarı (WAF), CDN hizmetleri ve trafik hız sınırlama (Rate Limiting) çözümleri kullanın.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Kart 4: Sosyal Mühendislik -->
+            <div class="threat-card bg-cyberCard border border-cyberBorder rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                            <i class="fa-solid fa-user-secret text-xl"></i>
+                        </div>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">Psikolojik Manipülasyon</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Sosyal Mühendislik</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        Teknik güvenlik duvarlarını aşmak yerine insanların güven, korku veya yardımseverlik duygularını manipüle ederek gizli bilgileri ifşa ettirme sanatıdır.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-cyberBorder/80">
+                    <div class="font-mono text-xs text-neonGreen mb-1.5 flex items-center">
+                        <i class="fa-solid fa-shield-check mr-1.5"></i> SAVUNMA YÖNTEMİ:
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        Telefon veya mesajla parola/onay kodu isteyen kişilere (IT personeli dahil) bilgi vermeyin. Kimliği ikinci bir kanaldan doğrulayın.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Kart 5: Zero-Day (Sıfırıncı Gün) Açıkları -->
+            <div class="threat-card bg-cyberCard border border-cyberBorder rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-neonGreen/10 border border-neonGreen/30 flex items-center justify-center text-neonGreen">
+                            <i class="fa-solid fa-bug text-xl"></i>
+                        </div>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-neonGreen/10 text-neonGreen border border-neonGreen/20">Gelişmiş Tehdit</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Zero-Day (Sıfırıncı Gün)</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        Yazılım geliştiricilerinin henüz farkında olmadığı ve dolayısıyla güvenlik yaması yayınlanmamış kritik sistem açıklarının saldırganlarca istismar edilmesidir.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-cyberBorder/80">
+                    <div class="font-mono text-xs text-neonGreen mb-1.5 flex items-center">
+                        <i class="fa-solid fa-shield-check mr-1.5"></i> SAVUNMA YÖNTEMİ:
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        Otomatik güncellemeleri açık tutun, en az yetki prensibini uygulayın ve davranış tabanlı EDR/antivirüs çözümleri kullanın.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Kart 6: Ortadaki Adam (MitM) Saldırısı -->
+            <div class="threat-card bg-cyberCard border border-cyberBorder rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/30 flex items-center justify-center text-orange-400">
+                            <i class="fa-solid fa-wifi text-xl"></i>
+                        </div>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-orange-500/10 text-orange-400 border border-orange-500/20">Ağ Dinleme</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Ortadaki Adam (MitM)</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        Özellikle halka açık şifresiz Wi-Fi ağlarında, saldırganın cihazınız ile sunucu arasındaki iletişime gizlice girerek veri trafiğini dinlemesi veya değiştirmesidir.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-cyberBorder/80">
+                    <div class="font-mono text-xs text-neonGreen mb-1.5 flex items-center">
+                        <i class="fa-solid fa-shield-check mr-1.5"></i> SAVUNMA YÖNTEMİ:
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        Halka açık Wi-Fi ağlarında güvenilir bir VPN kullanın ve yalnızca HTTPS sertifikasına sahip web sitelerine bağlanın.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. İNTERAKTİF SİBER GÜVENLİK ARAÇLARI ==================== -->
+    <section id="araclar" class="py-20 bg-cyberCard/30 border-y border-cyberBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <span class="font-mono text-xs uppercase tracking-widest text-neonGreen bg-neonGreen/10 px-3 py-1 rounded-full border border-neonGreen/30">Siber Laboratuvar</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-4">İnteraktif Güvenlik Araçları</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto mt-3 text-sm sm:text-base">
+                    Tüm işlemler tamamen kendi tarayıcınızda (Client-Side) gerçekleşir. Hiçbir veri sunucularımıza gönderilmez veya kaydedilmez.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- ARAÇ 1: ŞİFRE GÜCÜ ANALİZÖRÜ & RASTGELE ŞİFRE OLUŞTURUCU -->
+                <div class="bg-cyberCard border border-cyberBorder rounded-2xl p-6 sm:p-8 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="w-10 h-10 rounded-lg bg-neonGreen/10 border border-neonGreen/40 flex items-center justify-center text-neonGreen">
+                                <i class="fa-solid fa-key"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Şifre Analizörü & Oluşturucu</h3>
+                                <p class="text-xs text-gray-400">Kriptografik olarak güvenli parola üretin veya mevcut şifrenizi test edin</p>
+                            </div>
+                        </div>
+
+                        <!-- Şifre Giriş / Çıktı Alanı -->
+                        <div class="relative mb-4">
+                            <input type="text" id="password-input" placeholder="Test etmek için şifre yazın veya üretin..." 
+                                class="w-full bg-cyberBg border border-cyberBorder focus:border-neonGreen rounded-xl py-3.5 pl-4 pr-24 font-mono text-sm sm:text-base text-white outline-none transition-colors">
+                            <div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center space-x-1">
+                                <button id="toggle-pass-vis" type="button" title="Göster/Gizle" class="p-2 text-gray-400 hover:text-white rounded-lg">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                                <button id="copy-pass-btn" type="button" title="Kopyala" class="p-2 text-neonGreen hover:bg-neonGreen/10 rounded-lg transition-colors">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Güç Göstergesi (Progress Bar) -->
+                        <div class="mb-6">
+                            <div class="flex justify-between items-center text-xs font-mono mb-1.5">
+                                <span class="text-gray-400">GÜVENLİK SEVİYESİ: <strong id="strength-label" class="text-gray-300">BEKLENİYOR</strong></span>
+                                <span id="crack-time" class="text-cyberBlue">Tahmini Kırılma: -</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-cyberBg rounded-full overflow-hidden border border-cyberBorder">
+                                <div id="strength-bar" class="h-full w-0 bg-gray-500 transition-all duration-300"></div>
+                            </div>
+                        </div>
+
+                        <!-- Üretici Ayarları -->
+                        <div class="bg-cyberBg/70 border border-cyberBorder rounded-xl p-4 space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-mono text-gray-300 mb-2">
+                                    <span>Karakter Uzunluğu</span>
+                                    <span id="length-val" class="text-neonGreen font-bold text-sm">16</span>
+                                </div>
+                                <input type="range" id="pass-length" min="8" max="64" value="16" class="w-full">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
+                                <label class="flex items-center space-x-2.5 cursor-pointer select-none">
+                                    <input type="checkbox" id="opt-upper" checked class="w-4 h-4 accent-neonGreen rounded">
+                                    <span class="text-gray-300">Büyük Harf (A-Z)</span>
+                                </label>
+                                <label class="flex items-center space-x-2.5 cursor-pointer select-none">
+                                    <input type="checkbox" id="opt-lower" checked class="w-4 h-4 accent-neonGreen rounded">
+                                    <span class="text-gray-300">Küçük Harf (a-z)</span>
+                                </label>
+                                <label class="flex items-center space-x-2.5 cursor-pointer select-none">
+                                    <input type="checkbox" id="opt-number" checked class="w-4 h-4 accent-neonGreen rounded">
+                                    <span class="text-gray-300">Rakamlar (0-9)</span>
+                                </label>
+                                <label class="flex items-center space-x-2.5 cursor-pointer select-none">
+                                    <input type="checkbox" id="opt-symbol" checked class="w-4 h-4 accent-neonGreen rounded">
+                                    <span class="text-gray-300">Semboller (!@#$%)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="generate-pass-btn" type="button" class="mt-6 w-full py-3.5 rounded-xl font-mono font-bold text-cyberBg bg-neonGreen hover:bg-emerald-400 transition-all flex items-center justify-center space-x-2 shadow-neon-green">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                        <span>Güçlü Şifre Oluştur</span>
+                    </button>
+                </div>
+
+                <!-- ARAÇ 2 & 3 SÜTUNU -->
+                <div class="space-y-8">
+                    
+                    <!-- ARAÇ 2: TEMEL HASH OLUŞTURUCU (WEB CRYPTO API) -->
+                    <div class="bg-cyberCard border border-cyberBorder rounded-2xl p-6 sm:p-8 shadow-xl">
+                        <div class="flex items-center space-x-3 mb-5">
+                            <div class="w-10 h-10 rounded-lg bg-cyberBlue/10 border border-cyberBlue/40 flex items-center justify-center text-cyberBlue">
+                                <i class="fa-solid fa-fingerprint"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Kriptografik Hash Oluşturucu</h3>
+                                <p class="text-xs text-gray-400">Web Crypto API ile gerçek zamanlı SHA-256 ve SHA-1 özeti hesaplama</p>
+                            </div>
+                        </div>
+
+                        <textarea id="hash-input" rows="2" placeholder="Özetini (hash) çıkarmak istediğiniz metni buraya yazın..." 
+                            class="w-full bg-cyberBg border border-cyberBorder focus:border-cyberBlue rounded-xl p-3 text-sm text-white outline-none transition-colors mb-4 resize-none"></textarea>
+
+                        <!-- SHA-256 Çıktısı -->
+                        <div class="mb-3">
+                            <div class="flex justify-between items-center text-xs font-mono text-gray-400 mb-1">
+                                <span class="text-cyberBlue font-semibold">SHA-256 (256-bit)</span>
+                                <button type="button" onclick="copyTextById('sha256-output')" class="text-gray-400 hover:text-white flex items-center space-x-1">
+                                    <i class="fa-regular fa-copy"></i> <span>Kopyala</span>
+                                </button>
+                            </div>
+                            <div id="sha256-output" class="bg-cyberBg border border-cyberBorder rounded-lg p-2.5 font-mono text-xs text-neonGreen break-all select-all">
+                                e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+                            </div>
+                        </div>
+
+                        <!-- SHA-1 Çıktısı -->
+                        <div>
+                            <div class="flex justify-between items-center text-xs font-mono text-gray-400 mb-1">
+                                <span class="text-gray-300 font-semibold">SHA-1 (160-bit)</span>
+                                <button type="button" onclick="copyTextById('sha1-output')" class="text-gray-400 hover:text-white flex items-center space-x-1">
+                                    <i class="fa-regular fa-copy"></i> <span>Kopyala</span>
+                                </button>
+                            </div>
+                            <div id="sha1-output" class="bg-cyberBg border border-cyberBorder rounded-lg p-2.5 font-mono text-xs text-gray-300 break-all select-all">
+                                da39a3ee5e6b4b0d3255bfef95601890afd80709
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ARAÇ 3: E-POSTA / URL OLTALAMA (PHISHING) KONTROL SİMÜLATÖRÜ -->
+                    <div class="bg-cyberCard border border-cyberBorder rounded-2xl p-6 sm:p-8 shadow-xl">
+                        <div class="flex items-center space-x-3 mb-5">
+                            <div class="w-10 h-10 rounded-lg bg-cyberYellow/10 border border-cyberYellow/40 flex items-center justify-center text-cyberYellow">
+                                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white">URL / Oltalama Analiz Simülatörü</h3>
+                                <p class="text-xs text-gray-400">Şüpheli bağlantıları temel güvenlik kriterlerine göre tarayın</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-2.5 mb-4">
+                            <input type="text" id="url-input" placeholder="Örn: http://192.168.1.5/banka-giris-dogrula" 
+                                class="flex-1 bg-cyberBg border border-cyberBorder focus:border-cyberYellow rounded-xl px-4 py-3 font-mono text-xs sm:text-sm text-white outline-none">
+                            <button id="analyze-url-btn" type="button" class="px-5 py-3 rounded-xl font-mono font-bold text-sm bg-cyberBlue text-cyberBg hover:bg-sky-400 transition-colors">
+                                Analiz Et
+                            </button>
+                        </div>
+
+                        <!-- Örnek Hızlı Test Butonları -->
+                        <div class="flex flex-wrap gap-2 mb-4 text-xs">
+                            <span class="text-gray-400">Örnek test:</span>
+                            <button type="button" onclick="setSampleUrl('http://guvenli-banka-giris.xyz/login?verify=1')" class="text-cyberRed underline hover:text-red-400">Şüpheli Link</button>
+                            <span class="text-gray-600">|</span>
+                            <button type="button" onclick="setSampleUrl('https://www.turkiye.gov.tr')" class="text-neonGreen underline hover:text-emerald-400">Güvenli Link</button>
+                        </div>
+
+                        <!-- Analiz Sonuç Kutusu -->
+                        <div id="url-result-box" class="hidden bg-cyberBg border border-cyberBorder rounded-xl p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span id="url-verdict-title" class="font-mono font-bold text-sm"></span>
+                                <span id="url-risk-badge" class="font-mono text-xs px-2 py-0.5 rounded"></span>
+                            </div>
+                            <ul id="url-findings-list" class="space-y-1.5 text-xs text-gray-300 mt-2"></ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. İNTERAKTİF GÜVENLİK KONTROL LİSTESİ (CHECKLIST) ==================== -->
+    <section id="kontrol-listesi" class="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="font-mono text-xs uppercase tracking-widest text-cyberBlue bg-cyberBlue/10 px-3 py-1 rounded-full border border-cyberBlue/30">Kişisel Denetim</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-4">Dijital Güvenlik Skoru Testi</h2>
+            <p class="text-gray-400 max-w-xl mx-auto mt-3 text-sm sm:text-base">
+                Uyguladığınız güvenlik önlemlerini işaretleyerek mevcut siber dayanıklılık puanınızı anlık olarak hesaplayın.
+            </p>
+        </div>
+
+        <div class="bg-cyberCard border border-cyberBorder rounded-2xl p-6 sm:p-8 shadow-2xl">
+            <!-- Dinamik Skor Göstergesi -->
+            <div class="flex flex-col sm:flex-row items-center justify-between bg-cyberBg border border-cyberBorder rounded-xl p-5 mb-8 gap-4">
+                <div>
+                    <div class="text-xs font-mono text-gray-400 uppercase">Mevcut Güvenlik Durumunuz</div>
+                    <div id="score-status-text" class="text-xl sm:text-2xl font-bold text-cyberRed mt-1">Kritik Seviye - Acil Önlem Gerekli</div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-right">
+                        <span id="security-score-num" class="font-mono text-4xl sm:text-5xl font-extrabold text-neonGreen">0</span>
+                        <span class="font-mono text-lg text-gray-500">/100</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kontrol Maddeleri -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="checklist-container">
+                <label class="checklist-item flex items-start space-x-3.5 p-4 rounded-xl bg-cyberBg/60 border border-cyberBorder hover:border-neonGreen/40 cursor-pointer transition-all">
+                    <input type="checkbox" data-points="20" class="sec-check mt-1 w-5 h-5 accent-neonGreen rounded cursor-pointer">
+                    <div>
+                        <div class="font-semibold text-white text-sm">İki Faktörlü Doğrulama (2FA / MFA)</div>
+                        <div class="text-xs text-gray-400 mt-1">E-posta, banka ve sosyal medya hesaplarımda uygulama tabanlı 2FA aktif. (+20 Puan)</div>
+                    </div>
+                </label>
+
+                <label class="checklist-item flex items-start space-x-3.5 p-4 rounded-xl bg-cyberBg/60 border border-cyberBorder hover:border-neonGreen/40 cursor-pointer transition-all">
+                    <input type="checkbox" data-points="15" class="sec-check mt-1 w-5 h-5 accent-neonGreen rounded cursor-pointer">
+                    <div>
+                        <div class="font-semibold text-white text-sm">Parola Yöneticisi ve Benzersiz Şifreler</div>
+                        <div class="text-xs text-gray-400 mt-1">Her platform için farklı, karmaşık parolalar kullanıyorum. (+15 Puan)</div>
+                    </div>
+                </label>
+
+                <label class="checklist-item flex items-start space-x-3.5 p-4 rounded-xl bg-cyberBg/60 border border-cyberBorder hover:border-neonGreen/40 cursor-pointer transition-all">
+                    <input type="checkbox" data-points="15" class="sec-check mt-1 w-5 h-5 accent-neonGreen rounded cursor-pointer">
+                    <div>
+                        <div class="font-semibold text-white text-sm">Güncel İşletim Sistemi ve Yazılımlar</div>
+                        <div class="text-xs text-gray-400 mt-1">Cihazlarımın güvenlik yamalarını ve tarayıcı güncellemelerini geciktirmiyorum. (+15 Puan)</div>
+                    </div>
+                </label>
+
+                <label class="checklist-item flex items-start space-x-3.5 p-4 rounded-xl bg-cyberBg/60 border border-cyberBorder hover:border-neonGreen/40 cursor-pointer transition-all">
+                    <input type="checkbox" data-points="15" class="sec-check mt-1 w-5 h-5 accent-neonGreen rounded cursor-pointer">
+                    <div>
+                        <div class="font-semibold text-white text-sm">Düzenli Çevrimdışı Veri Yedeklemesi</div>
+                        <div class="text-xs text-gray-400 mt-1">Önemli dosyalarımı harici disk veya şifreli bulut ortamında yedekliyorum. (+15 Puan)</div>
+                    </div>
+                </label>
+
+                <label class="checklist-item flex items-start space-x-3.5 p-4 rounded-xl bg-cyberBg/60 border border-cyberBorder hover:border-neonGreen/40 cursor-pointer transition-all">
+                    <input type="checkbox" data-points="15" class="sec-check mt-1 w-5 h-5 accent-neonGreen rounded cursor-pointer">
+                    <div>
+                        <div class="font-semibold text-white text-sm">Güvenli Ağ ve VPN Kullanımı</div>
+                        <div class="text-xs text-gray-400 mt-1">Ev Wi-Fi ağım WPA2/WPA3 şifreli ve ortak ağlarda VPN kullanıyorum. (+15 Puan)</div>
+                    </div>
+                </label>
+
+                <label class="checklist-item flex items-start space-x-3.5 p-4 rounded-xl bg-cyberBg/60 border border-cyberBorder hover:border-neonGreen/40 cursor-pointer transition-all">
+                    <input type="checkbox" data-points="20" class="sec-check mt-1 w-5 h-5 accent-neonGreen rounded cursor-pointer">
+                    <div>
+                        <div class="font-semibold text-white text-sm">Oltalama (Phishing) Farkındalığı</div>
+                        <div class="text-xs text-gray-400 mt-1">Gelen bağlantılara tıklamadan önce alan adını ve HTTPS kilidini kontrol ediyorum. (+20 Puan)</div>
+                    </div>
+                </label>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. İLETİŞİM & FOOTER ==================== -->
+    <footer id="iletisim" class="bg-cyberCard border-t border-cyberBorder pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-cyberBorder">
+                <!-- Marka Bilgisi -->
+                <div>
+                    <div class="flex items-center space-x-2.5 mb-4">
+                        <i class="fa-solid fa-shield-halved text-neonGreen text-xl"></i>
+                        <span class="font-mono font-bold text-xl text-white">Siber<span class="text-neonGreen">Kalkan</span> TR</span>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Bireyler ve kurumlar için siber güvenlik farkındalığı oluşturmak, modern tehditlere karşı pratik savunma araçları sunmak amacıyla geliştirilmiştir.
+                    </p>
+                </div>
+
+                <!-- Hızlı Bağlantılar -->
+                <div>
+                    <h4 class="font-mono text-sm font-bold text-white uppercase tracking-wider mb-4">Hızlı Erişim</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="#anasayfa" class="hover:text-neonGreen transition-colors">Ana Sayfa</a></li>
+                        <li><a href="#tehditler" class="hover:text-neonGreen transition-colors">Siber Tehdit Rehberi</a></li>
+                        <li><a href="#araclar" class="hover:text-cyberBlue transition-colors">Şifre & Hash Araçları</a></li>
+                        <li><a href="#kontrol-listesi" class="hover:text-neonGreen transition-colors">Güvenlik Skoru Hesapla</a></li>
+                    </ul>
+                </div>
+
+                <!-- Güvenlik Bildirimi / İletişim -->
+                <div>
+                    <h4 class="font-mono text-sm font-bold text-white uppercase tracking-wider mb-4">Güvenlik İletişim</h4>
+                    <p class="text-sm text-gray-400 mb-3">
+                        Siber olay bildirimi veya güvenlik önerileri için bizimle iletişime geçebilirsiniz:
+                    </p>
+                    <div class="inline-flex items-center space-x-2 font-mono text-xs text-cyberBlue bg-cyberBg px-3.5 py-2.5 rounded-lg border border-cyberBorder">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>guvenlik@siberkalkantr.org</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alt Telif ve Farkındalık Notu -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+                <p>&copy; 2026 SiberKalkan TR. Tüm hakları saklıdır.</p>
+                <p class="font-mono text-center sm:text-right text-gray-400">
+                    <i class="fa-solid fa-lock text-neonGreen mr-1"></i>
+                    Farkındalık Notu: Bu sitedeki araçlar eğitim ve savunma amaçlıdır; verileriniz tarayıcınızdan dışarı çıkmaz.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bildirim Kutusu (Toast Notification) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+
+    <!-- ==================== JAVASCRIPT KODLARI ==================== -->
+    <script>
+        /* ----------------------------------------------------------------
+           1. MOBİL MENÜ & BİLDİRİM SİSTEMİ
+        ---------------------------------------------------------------- */
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Özel Bildirim (Toast) Fonksiyonu (alert() yerine kullanılır)
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const borderColor = type === 'error' ? 'border-cyberRed text-cyberRed' : 'border-neonGreen text-neonGreen';
+            const icon = type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check';
+
+            toast.className = `toast-enter bg-cyberCard/95 backdrop-blur-md border ${borderColor} px-4 py-3 rounded-xl shadow-2xl font-mono text-xs flex items-center space-x-2.5`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-sm"></i><span class="text-white">${message}</span>`;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Güvenli Pano Kopyalama Fonksiyonu
+        function copyToClipboard(text) {
+            if (!text) return;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Panoya başarıyla kopyalandı!');
+            } catch (err) {
+                showToast('Kopyalama işlemi başarısız oldu.', 'error');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function copyTextById(elementId) {
+            const el = document.getElementById(elementId);
+            if (el) copyToClipboard(el.innerText.trim());
+        }
+
+        /* ----------------------------------------------------------------
+           2. HERO MATRIX / SİBER AKIŞ CANVAS ANİMASYONU
+        ---------------------------------------------------------------- */
+        function initMatrixAnimation() {
+            const canvas = document.getElementById('matrix-canvas');
+            const ctx = canvas.getContext('2d');
+
+            function resizeCanvas() {
+                canvas.width = canvas.parentElement.offsetWidth;
+                canvas.height = canvas.parentElement.offsetHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            const chars = '01アイウエオカキクケコサシスセソタチツテト01011010';
+            const fontSize = 14;
+            let columns = Math.floor(canvas.width / fontSize);
+            let drops = Array(columns).fill(1);
+
+            window.addEventListener('resize', () => {
+                columns = Math.floor(canvas.width / fontSize);
+                drops = Array(columns).fill(1);
+            });
+
+            function draw() {
+                ctx.fillStyle = 'rgba(10, 14, 23, 0.08)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.font = `${fontSize}px "JetBrains Mono", monospace`;
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars[Math.floor(Math.random() * chars.length)];
+                    // Rastgele neon yeşil veya siber mavi tonları
+                    ctx.fillStyle = Math.random() > 0.25 ? '#00ff88' : '#00d2ff';
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+
+            setInterval(draw, 50);
+        }
+
+        /* ----------------------------------------------------------------
+           3. ARAÇ 1: ŞİFRE GÜCÜ ANALİZÖRÜ & RASTGELE ŞİFRE OLUŞTURUCU
+        ---------------------------------------------------------------- */
+        const passInput = document.getElementById('password-input');
+        const passLength = document.getElementById('pass-length');
+        const lengthVal = document.getElementById('length-val');
+        const strengthBar = document.getElementById('strength-bar');
+        const strengthLabel = document.getElementById('strength-label');
+        const crackTime = document.getElementById('crack-time');
+
+        // Karakter Setleri
+        const CHAR_SETS = {
+            upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+            lower: 'abcdefghijklmnopqrstuvwxyz',
+            number: '0123456789',
+            symbol: '!@#$%^&*()_+-=[]{}|;:,.<>?'
+        };
+
+        // Slider Değer Güncelleme
+        passLength.addEventListener('input', () => {
+            lengthVal.textContent = passLength.value;
+            generateStrongPassword();
+        });
+
+        // Kriptografik Rastgele Şifre Oluşturma (window.crypto ile)
+        function generateStrongPassword() {
+            const len = parseInt(passLength.value);
+            const useUpper = document.getElementById('opt-upper').checked;
+            const useLower = document.getElementById('opt-lower').checked;
+            const useNumber = document.getElementById('opt-number').checked;
+            const useSymbol = document.getElementById('opt-symbol').checked;
+
+            let pool = '';
+            if (useUpper) pool += CHAR_SETS.upper;
+            if (useLower) pool += CHAR_SETS.lower;
+            if (useNumber) pool += CHAR_SETS.number;
+            if (useSymbol) pool += CHAR_SETS.symbol;
+
+            if (!pool) {
+                showToast('En az bir karakter türü seçmelisiniz!', 'error');
+                document.getElementById('opt-lower').checked = true;
+                pool = CHAR_SETS.lower;
+            }
+
+            const randomValues = new Uint32Array(len);
+            window.crypto.getRandomValues(randomValues);
+
+            let password = '';
+            for (let i = 0; i < len; i++) {
+                password += pool[randomValues[i] % pool.length];
+            }
+
+            passInput.value = password;
+            analyzePasswordStrength(password);
+        }
+
+        // Şifre Gücü ve Entropi Analizi
+        function analyzePasswordStrength(password) {
+            if (!password) {
+                strengthBar.style.width = '0%';
+                strengthLabel.textContent = 'BEKLENİYOR';
+                strengthLabel.className = 'text-gray-400';
+                crackTime.textContent = 'Tahmini Kırılma: -';
+                return;
+            }
+
+            let poolSize = 0;
+            if (/[a-z]/.test(password)) poolSize += 26;
+            if (/[A-Z]/.test(password)) poolSize += 26;
+            if (/[0-9]/.test(password)) poolSize += 10;
+            if (/[^a-zA-Z0-9]/.test(password)) poolSize += 32;
+
+            // Entropi hesabı: L * log2(N)
+            const entropy = password.length * Math.log2(poolSize || 1);
+
+            let score = 0;
+            let label = '';
+            let colorClass = '';
+            let barColor = '';
+            let timeEst = '';
+
+            if (entropy < 35) {
+                score = 20;
+                label = 'ÇOK ZAYIF';
+                colorClass = 'text-cyberRed';
+                barColor = '#ff3b5c';
+                timeEst = 'Saniyeler içinde';
+            } else if (entropy < 55) {
+                score = 45;
+                label = 'ZAYIF';
+                colorClass = 'text-orange-400';
+                barColor = '#fb923c';
+                timeEst = 'Birkaç saat / gün';
+            } else if (entropy < 75) {
+                score = 70;
+                label = 'ORTA / İYİ';
+                colorClass = 'text-cyberYellow';
+                barColor = '#ffb800';
+                timeEst = 'Birkaç yıl';
+            } else if (entropy < 100) {
+                score = 90;
+                label = 'GÜÇLÜ';
+                colorClass = 'text-cyberBlue';
+                barColor = '#00d2ff';
+                timeEst = 'Yüzyıllar';
+            } else {
+                score = 100;
+                label = 'KIRILAMAZ (ASKERİ DÜZEY)';
+                colorClass = 'text-neonGreen';
+                barColor = '#00ff88';
+                timeEst = 'Milyonlarca yıl';
+            }
+
+            strengthBar.style.width = `${score}%`;
+            strengthBar.style.backgroundColor = barColor;
+            strengthLabel.textContent = label;
+            strengthLabel.className = colorClass;
+            crackTime.textContent = `Tahmini Kırılma: ${timeEst}`;
+        }
+
+        passInput.addEventListener('input', (e) => analyzePasswordStrength(e.target.value));
+        document.getElementById('generate-pass-btn').addEventListener('click', generateStrongPassword);
+        document.getElementById('copy-pass-btn').addEventListener('click', () => {
+            if (passInput.value) copyToClipboard(passInput.value);
+            else showToast('Kopyalanacak şifre bulunamadı.', 'error');
+        });
+
+        // Şifre Görünürlüğü Aç/Kapat
+        document.getElementById('toggle-pass-vis').addEventListener('click', function () {
+            const icon = this.querySelector('i');
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            } else {
+                passInput.type = 'password';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            }
+        });
+
+        /* ----------------------------------------------------------------
+           4. ARAÇ 2: WEB CRYPTO API HASH OLUŞTURUCU (SHA-256 & SHA-1)
+        ---------------------------------------------------------------- */
+        const hashInput = document.getElementById('hash-input');
+        const sha256Output = document.getElementById('sha256-output');
+        const sha1Output = document.getElementById('sha1-output');
+
+        async function computeHashes(text) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(text);
+
+            // SHA-256 Hesaplama
+            const hashBuffer256 = await crypto.subtle.digest('SHA-256', data);
+            const hashArray256 = Array.from(new Uint8Array(hashBuffer256));
+            const hashHex256 = hashArray256.map(b => b.toString(16).padStart(2, '0')).join('');
+
+            // SHA-1 Hesaplama
+            const hashBuffer1 = await crypto.subtle.digest('SHA-1', data);
+            const hashArray1 = Array.from(new Uint8Array(hashBuffer1));
+            const hashHex1 = hashArray1.map(b => b.toString(16).padStart(2, '0')).join('');
+
+            sha256Output.textContent = hashHex256;
+            sha1Output.textContent = hashHex1;
+        }
+
+        hashInput.addEventListener('input', (e) => {
+            computeHashes(e.target.value);
+        });
+
+        /* ----------------------------------------------------------------
+           5. ARAÇ 3: URL / OLTALAMA (PHISHING) ANALİZ SİMÜLATÖRÜ
+        ---------------------------------------------------------------- */
+        function setSampleUrl(sample) {
+            document.getElementById('url-input').value = sample;
+            analyzeUrl();
+        }
+
+        function analyzeUrl() {
+            const rawUrl = document.getElementById('url-input').value.trim();
+            const resultBox = document.getElementById('url-result-box');
+            const verdictTitle = document.getElementById('url-verdict-title');
+            const riskBadge = document.getElementById('url-risk-badge');
+            const findingsList = document.getElementById('url-findings-list');
+
+            if (!rawUrl) {
+                showToast('Lütfen analiz edilecek bir URL veya bağlantı girin.', 'error');
+                return;
+            }
+
+            let riskScore = 0;
+            const findings = [];
+
+            // 1. Protokol Kontrolü (HTTP vs HTTPS)
+            if (rawUrl.toLowerCase().startsWith('http://')) {
+                riskScore += 35;
+                findings.push({ type: 'warn', text: 'Şifrelenmemiş HTTP bağlantısı kullanılıyor (SSL/TLS sertifikası yok).' });
+            } else if (rawUrl.toLowerCase().startsWith('https://')) {
+                findings.push({ type: 'ok', text: 'HTTPS protokolü mevcut (Veri trafiği şifreli).' });
+            } else {
+                riskScore += 20;
+                findings.push({ type: 'warn', text: 'Belirgin bir güvenli protokol (https://) tespit edilemedi.' });
+            }
+
+            // 2. IP Adresi Kullanımı Kontrolü
+            const ipRegex = /(\d{1,3}\.){3}\d{1,3}/;
+            if (ipRegex.test(rawUrl)) {
+                riskScore += 45;
+                findings.push({ type: 'danger', text: 'Alan adı yerine doğrudan IP adresi kullanılmış! Oltalama saldırılarında sık görülür.' });
+            }
+
+            // 3. @ İşareti ile Yönlendirme Hilesi
+            if (rawUrl.includes('@')) {
+                riskScore += 40;
+                findings.push({ type: 'danger', text: 'URL içinde "@" karakteri bulundu. Tarayıcıyı farklı bir sunucuya yönlendirme hilesi olabilir.' });
+            }
+
+            // 4. Şüpheli Anahtar Kelimeler ve Uzantılar
+            const suspiciousKeywords = ['login', 'giris', 'dogrula', 'verify', 'update', 'banka', 'hediye', 'kazandiniz', 'kargo', 'fatura', 'secure-account'];
+            const lowerUrl = rawUrl.toLowerCase();
+            const matchedWords = suspiciousKeywords.filter(word => lowerUrl.includes(word));
+
+            if (matchedWords.length > 0) {
+                riskScore += 25;
+                findings.push({ type: 'warn', text: `Oltalama kampanyalarında sık kullanılan kelimeler içeriyor: (${matchedWords.join(', ')})` });
+            }
+
+            // 5. Riskli TLD Uzantıları
+            const riskyTlds = ['.xyz', '.top', '.tk', '.ml', '.ga', '.cf', '.click', '.loan'];
+            if (riskyTlds.some(tld => lowerUrl.includes(tld))) {
+                riskScore += 25;
+                findings.push({ type: 'warn', text: 'Spam ve oltalama sitelerinde yaygın kullanılan ücretsiz/ucuz alan adı uzantısı tespit edildi.' });
+            }
+
+            // 6. Aşırı Alt Alan Adı (Subdomain) Kontrolü
+            const cleanHost = rawUrl.replace(/^https?:\/\//, '').split('/')[0];
+            if ((cleanHost.match(/\./g) || []).length >= 3 && !ipRegex.test(cleanHost)) {
+                riskScore += 20;
+                findings.push({ type: 'warn', text: 'Çok sayıda alt alan adı (subdomain) tespit edildi; resmi bir kurumu taklit ediyor olabilir.' });
+            }
+
+            // Sonuçları Ekrana Yazdır
+            resultBox.classList.remove('hidden');
+            findingsList.innerHTML = '';
+
+            if (riskScore >= 50) {
+                verdictTitle.textContent = 'TEHLİKELİ / YÜKSEK OLTALAMA RİSKİ';
+                verdictTitle.className = 'font-mono font-bold text-sm text-cyberRed';
+                riskBadge.textContent = `Risk Skoru: ${Math.min(riskScore, 100)}/100`;
+                riskBadge.className = 'font-mono text-xs px-2.5 py-0.5 rounded bg-cyberRed/20 text-cyberRed border border-cyberRed/40';
+            } else if (riskScore >= 20) {
+                verdictTitle.textContent = 'ŞÜPHELİ BAĞLANTI - DİKKATLİ OLUN';
+                verdictTitle.className = 'font-mono font-bold text-sm text-cyberYellow';
+                riskBadge.textContent = `Risk Skoru: ${riskScore}/100`;
+                riskBadge.className = 'font-mono text-xs px-2.5 py-0.5 rounded bg-cyberYellow/20 text-cyberYellow border border-cyberYellow/40';
+            } else {
+                verdictTitle.textContent = 'TEMEL KONTROLLERDEN GEÇTİ';
+                verdictTitle.className = 'font-mono font-bold text-sm text-neonGreen';
+                riskBadge.textContent = `Düşük Risk (${riskScore}/100)`;
+                riskBadge.className = 'font-mono text-xs px-2.5 py-0.5 rounded bg-neonGreen/20 text-neonGreen border border-neonGreen/40';
+            }
+
+            findings.forEach(item => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start space-x-2';
+                let iconHtml = '<i class="fa-solid fa-circle-check text-neonGreen mt-0.5"></i>';
+                if (item.type === 'warn') iconHtml = '<i class="fa-solid fa-triangle-exclamation text-cyberYellow mt-0.5"></i>';
+                if (item.type === 'danger') iconHtml = '<i class="fa-solid fa-skull-crossbones text-cyberRed mt-0.5"></i>';
+                
+                li.innerHTML = `${iconHtml}<span>${item.text}</span>`;
+                findingsList.appendChild(li);
+            });
+        }
+
+        document.getElementById('analyze-url-btn').addEventListener('click', analyzeUrl);
+        document.getElementById('url-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') analyzeUrl();
+        });
+
+        /* ----------------------------------------------------------------
+           6. İNTERAKTİF GÜVENLİK KONTROL LİSTESİ & SKOR HESAPLAYICI
+        ---------------------------------------------------------------- */
+        const checkboxes = document.querySelectorAll('.sec-check');
+        const scoreNumEl = document.getElementById('security-score-num');
+        const scoreStatusEl = document.getElementById('score-status-text');
+
+        function updateSecurityScore() {
+            let totalScore = 0;
+            checkboxes.forEach(cb => {
+                const parentCard = cb.closest('.checklist-item');
+                if (cb.checked) {
+                    totalScore += parseInt(cb.dataset.points);
+                    parentCard.classList.add('border-neonGreen/60', 'bg-neonGreen/5');
+                } else {
+                    parentCard.classList.remove('border-neonGreen/60', 'bg-neonGreen/5');
+                }
+            });
+
+            scoreNumEl.textContent = totalScore;
+
+            if (totalScore < 40) {
+                scoreNumEl.className = 'font-mono text-4xl sm:text-5xl font-extrabold text-cyberRed';
+                scoreStatusEl.textContent = 'Kritik Seviye - Acil Önlem Gerekli';
+                scoreStatusEl.className = 'text-xl sm:text-2xl font-bold text-cyberRed mt-1';
+            } else if (totalScore < 75) {
+                scoreNumEl.className = 'font-mono text-4xl sm:text-5xl font-extrabold text-cyberYellow';
+                scoreStatusEl.textContent = 'Orta Seviye - Geliştirilebilir';
+                scoreStatusEl.className = 'text-xl sm:text-2xl font-bold text-cyberYellow mt-1';
+            } else if (totalScore < 100) {
+                scoreNumEl.className = 'font-mono text-4xl sm:text-5xl font-extrabold text-cyberBlue';
+                scoreStatusEl.textContent = 'Güçlü Savunma - İyi Durumdasınız';
+                scoreStatusEl.className = 'text-xl sm:text-2xl font-bold text-cyberBlue mt-1';
+            } else {
+                scoreNumEl.className = 'font-mono text-4xl sm:text-5xl font-extrabold text-neonGreen glow-green';
+                scoreStatusEl.textContent = 'Maksimum Koruma - Siber Kalkan Aktif!';
+                scoreStatusEl.className = 'text-xl sm:text-2xl font-bold text-neonGreen mt-1';
+            }
+        }
+
+        checkboxes.forEach(cb => cb.addEventListener('change', updateSecurityScore));
+
+        /* ----------------------------------------------------------------
+           7. SAYFA YÜKLENDİĞİNDE BAŞLATILACAK İŞLEMLER
+        ---------------------------------------------------------------- */
+        window.onload = function () {
+            initMatrixAnimation();
+            generateStrongPassword();
+        };
+    </script>
+</body>
+</html>
